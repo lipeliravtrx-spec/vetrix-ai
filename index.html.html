@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090807">
+<title>Vetrix AI</title>
+<link rel="icon" href="vetrix-favicon-novo.png">
+<style>
+:root {
+  --bg: #090807;
+  --panel: #110d0a;
+  --panel2: #15100c;
+  --border: #3a2518;
+  --orange: #ff7a1a;
+  --text: #f4eee8;
+  --muted: #a99b8f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+body.light {
+  --bg: #f5f2ef;
+  --panel: #fff;
+  --panel2: #f1ece7;
+  --border: #d8c9bc;
+  --text: #241b15;
+  --muted: #75685e;
+}
+
+header {
+  height: 76px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  position: sticky;
+  top: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.orange {
+  color: var(--orange);
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 9px;
+}
+
+.btn,
+.primary {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 11px 16px;
+  background: var(--panel2);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.primary {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #211006;
+}
+
+.hero {
+  max-width: 850px;
+  margin: 75px auto 45px;
+  padding: 0 22px;
+  text-align: center;
+}
+
+.hero img {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px #ff7a1a33);
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 72px);
+  margin: 18px 0 12px;
+  letter-spacing: -2px;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 650px;
+  margin: auto;
+}
+
+.hero .primary {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 15px 24px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 22px 80px;
+}
+
+.welcome {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  background: linear-gradient(135deg, var(--panel2), var(--panel));
+  margin-bottom: 30px;
+}
+
+.welcome small {
+  color: var(--orange);
+  font-weight: bold;
+}
+
+.welcome h2 {
+  margin: 8px 0;
+}
+
+.welcome p {
+  margin: 0;
+  color: var(--muted);
+}
+
+h2.section {
+  font-size: 20px;
+  margin: 26px 0 13px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 18px;
+  text-align: left;
+  color: var(--text);
+  min-height: 140px;
+}
+
+.card:hover {
+  border-color: var(--orange);
+  transform: translateY(-2px);
+}
+
+.card .ico {
+  font-size: 25px;
+}
+
+.card h3 {
+  margin: 12px 0 6px;
+}
+
+.card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 26px;
+}
+
+@media(max-width:720px) {
+  header {
+    padding: 0 15px;
+    height: 66px;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .brand img {
+    width: 34px;
+    height: 34px;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .actions .btn {
+    display: none;
+  }
+
+  .hero {
+    margin: 48px auto 35px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  main {
+    padding: 0 15px 50px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="index.html">
+    <img src="vetrix-logo-final.png" alt="">
+    <span>VETRIX <span class="orange">AI</span></span>
+  </a>
+
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="chat.html">Chat</a>
+    <a href="#recursos">Recursos</a>
+  </nav>
+
+  <div class="actions">
+    <a class="btn" href="configuracoes.html">Configurações</a>
+    <a class="primary" href="chat.html">Entrar</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="vetrix-logo-final.png" alt="Logo Vetrix AI">
+
+  <h1>VETRIX <span class="orange">AI</span></h1>
+
+  <p>
+    Uma inteligência artificial criada para ajudar você
+    a aprender, criar, pesquisar e desenvolver suas ideias.
+  </p>
+
+  <a class="primary" href="chat.html">Começar agora →</a>
+</section>
+
+<main>
+
+  <div class="welcome">
+    <small>SEU ESPAÇO VETRIX</small>
+    <h2>Olá! Que bom ter você aqui.</h2>
+    <p>Seu espaço para estudar, criar e explorar novas ideias.</p>
+  </div>
+
+  <h2 class="section" id="recursos">O que você quer fazer?</h2>
+
+  <div class="cards">
+
+    <button class="card" onclick="openChat('Quero estudar um assunto. Explique de forma simples.')">
+      <div class="ico">📚</div>
+      <h3>Estudar</h3>
+      <p>Explicações, resumos e exercícios.</p>
+    </button>
+
+    <button class="card" onclick="openChat('Quero ajuda para criar uma ideia ou projeto.')">
+      <div class="ico">✨</div>
+      <h3>Criar</h3>
+      <p>Ideias, textos e projetos.</p>
+    </button>
+
+    <button class="card" onclick="openChat('Quero pesquisar um assunto.')">
+      <div class="ico">🔎</div>
+      <h3>Pesquisar</h3>
+      <p>Organize informações e dúvidas.</p>
+    </button>
+
+    <button class="card" onclick="openChat('Quero ajuda com programação.')">
+      <div class="ico">💻</div>
+      <h3>Programar</h3>
+      <p>Código, sites e tecnologia.</p>
+    </button>
+
+  </div>
+
+  <p class="note">
+    Aviso: esta versão contém a interface e funções locais do Vetrix.
+    Para respostas reais de IA, será necessário conectar um serviço
+    de IA por meio de um backend seguro.
+  </p>
+
+</main>
+
+<script>
+const KEY = 'vetrixSettings';
+
+try {
+  const settings = JSON.parse(localStorage.getItem(KEY) || '{}');
+
+  if (settings.theme === 'light') {
+    document.body.classList.add('light');
+  }
+} catch(e) {}
+
+function openChat(message) {
+  sessionStorage.setItem('vetrixInitialMessage', message);
+  location.href = 'chat.html';
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1007 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090807">
+<title>Configurações — Vetrix AI</title>
+<link rel="icon" href="vetrix-favicon-novo.png">
+
+<style>
+:root {
+  --bg:#090807;
+  --panel:#110d0a;
+  --panel2:#15100c;
+  --border:#713b17;
+  --orange:#ff7a1a;
+  --orange2:#ff9748;
+  --text:#f4eee8;
+  --muted:#a99b8f;
+  --input:#1b120d;
+  --danger:#ff4545;
+  --green:#36c85b;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.2s;
+}
+
+body.light {
+  --bg:#f5f1ed;
+  --panel:#ffffff;
+  --panel2:#eee7e0;
+  --border:#e3a16e;
+  --text:#21170f;
+  --muted:#78695e;
+  --input:#f8f4f0;
+}
+
+button,input,select {
+  font:inherit;
+}
+
+button { cursor:pointer; }
+
+.app {
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar {
+  width:194px;
+  flex-shrink:0;
+  background:var(--panel);
+  border-right:1px solid var(--border);
+  padding:22px 14px;
+}
+
+.brand {
+  text-align:center;
+  margin-bottom:34px;
+}
+
+.brand img {
+  width:85px;
+  height:85px;
+  object-fit:contain;
+  display:block;
+  margin:auto auto 5px;
+}
+
+.brand-name {
+  font-size:23px;
+  font-weight:800;
+}
+
+.brand-name span { color:var(--orange); }
+
+.menu-title {
+  color:var(--muted);
+  font-size:12px;
+  margin:25px 8px 12px;
+}
+
+.nav-link {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 12px;
+  margin:5px 0;
+  border-radius:9px;
+  text-decoration:none;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background:#38200f;
+  color:var(--orange);
+}
+
+.nav-link.active {
+  border-left:4px solid var(--orange);
+}
+
+.main {
+  flex:1;
+  min-width:0;
+  padding:28px 35px 35px;
+}
+
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:22px;
+}
+
+h1 {
+  font-size:38px;
+  margin:0 0 7px;
+}
+
+.subtitle {
+  color:var(--muted);
+  margin:0;
+}
+
+.theme-switch {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:10px 14px;
+}
+
+.theme-switch button {
+  background:none;
+  border:0;
+  color:var(--text);
+  font-size:20px;
+}
+
+.theme-switch button.selected {
+  color:var(--orange);
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:1fr 1.4fr;
+  gap:16px;
+}
+
+.card {
+  background:linear-gradient(135deg,var(--panel),var(--panel2));
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:20px;
+  min-width:0;
+}
+
+.card-heading {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:22px;
+}
+
+.card-icon {
+  font-size:31px;
+  color:var(--orange);
+}
+
+.card-heading h2 {
+  font-size:20px;
+  margin:0 0 5px;
+}
+
+.card-heading p {
+  color:var(--muted);
+  font-size:14px;
+  margin:0;
+  line-height:1.4;
+}
+
+label {
+  display:block;
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.field {
+  min-width:0;
+}
+
+input,select {
+  width:100%;
+  min-width:0;
+  background:var(--input);
+  border:1px solid #59402f;
+  color:var(--text);
+  border-radius:10px;
+  padding:11px 13px;
+  outline:none;
+}
+
+input:focus,select:focus {
+  border-color:var(--orange);
+}
+
+select option {
+  background:var(--panel);
+  color:var(--text);
+}
+
+.fields {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+
+.fields.three {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.theme-options {
+  display:flex;
+  gap:12px;
+}
+
+.theme-option {
+  flex:1;
+  padding:16px 8px;
+  background:var(--input);
+  border:1px solid #59402f;
+  border-radius:12px;
+  color:var(--text);
+  font-size:16px;
+}
+
+.theme-option.selected {
+  border:2px solid var(--orange);
+  color:var(--orange);
+  background:#321b0b;
+}
+
+.subjects {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:8px;
+}
+
+.subject {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid #604632;
+  border-radius:22px;
+  padding:8px 12px;
+  background:var(--input);
+  font-size:13px;
+}
+
+.subject button {
+  border:0;
+  background:none;
+  color:var(--muted);
+  padding:0;
+}
+
+.add-subject {
+  border:1px solid #604632;
+  border-radius:22px;
+  padding:8px 13px;
+  background:var(--input);
+  color:var(--muted);
+}
+
+.profile-fields {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.profile-fields .full {
+  grid-column:1/-1;
+}
+
+.spacer-top { margin-top:18px; }
+
+.switch-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin:17px 0;
+  font-size:14px;
+}
+
+.toggle {
+  position:relative;
+  width:53px;
+  height:29px;
+  flex-shrink:0;
+}
+
+.toggle input {
+  opacity:0;
+  width:0;
+  height:0;
+}
+
+.toggle span {
+  position:absolute;
+  inset:0;
+  background:#59483e;
+  border-radius:30px;
+  transition:.2s;
+  cursor:pointer;
+}
+
+.toggle span:before {
+  content:"";
+  position:absolute;
+  width:21px;
+  height:21px;
+  left:4px;
+  top:4px;
+  background:white;
+  border-radius:50%;
+  transition:.2s;
+}
+
+.toggle input:checked + span {
+  background:var(--orange);
+}
+
+.toggle input:checked + span:before {
+  transform:translateX(24px);
+}
+
+.experience-fields {
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  align-items:end;
+  gap:15px;
+}
+
+.experience-fields .switch-row {
+  margin:0 0 10px;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.action-btn {
+  flex:1;
+  min-width:140px;
+  background:transparent;
+  color:var(--orange);
+  border:2px solid var(--orange);
+  border-radius:11px;
+  padding:13px 12px;
+  font-weight:bold;
+}
+
+.action-btn.danger {
+  color:var(--danger);
+  border-color:var(--danger);
+}
+
+.account-card {
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.account-card .card-heading {
+  margin:0;
+}
+
+.logout {
+  background:var(--input);
+  border:1px solid #745b4b;
+  border-radius:10px;
+  color:var(--text);
+  padding:12px 28px;
+}
+
+.bottom-actions {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:15px;
+  margin-top:12px;
+}
+
+.save-status {
+  color:var(--green);
+  font-size:13px;
+}
+
+.save-btn {
+  background:linear-gradient(90deg,#ff7a00,#ff941e);
+  border:0;
+  border-radius:11px;
+  padding:14px 22px;
+  font-weight:bold;
+  color:#170d05;
+}
+
+.note {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+  margin-top:12px;
+}
+
+.hidden { display:none !important; }
+
+@media(max-width:1000px) {
+  .main { padding:24px 20px; }
+  .layout { grid-template-columns:1fr; }
+  .account-card { grid-column:auto; }
+}
+
+@media(max-width:650px) {
+  .sidebar {
+    width:65px;
+    padding:15px 7px;
+  }
+  .brand img { width:44px;height:44px; }
+  .brand-name { display:none; }
+  .nav-link {
+    justify-content:center;
+    font-size:0;
+    padding:13px 5px;
+  }
+  .menu-title { font-size:0; }
+  .main { padding:20px 12px; }
+  h1 { font-size:27px; }
+  .fields,.fields.three,.profile-fields {
+    grid-template-columns:1fr;
+  }
+  .profile-fields .full { grid-column:auto; }
+  .experience-fields { grid-template-columns:1fr; }
+  .account-card { align-items:flex-start; flex-direction:column; }
+  .top { align-items:flex-start; }
+  .theme-switch { padding:8px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand">
+    <img src="vetrix-logo-final.png" alt="Logo Vetrix AI">
+    <div class="brand-name">VETRIX <span>AI</span></div>
+  </div>
+
+  <div class="menu-title">MENU PRINCIPAL</div>
+  <a class="nav-link" href="index.html"><span>⌂</span> Início</a>
+  <a class="nav-link" href="chat.html"><span>▣</span> Conversas</a>
+  <a class="nav-link active" href="configuracoes.html"><span>⚙</span> Configurações</a>
+
+  <div class="menu-title">SUPORTE</div>
+  <a class="nav-link" href="mailto:contato@vetrix.ai"><span>✉</span> Contato</a>
+</aside>
+
+<main class="main">
+
+<header class="top">
+  <div>
+    <h1>Configurações</h1>
+    <p class="subtitle">Personalize sua experiência no Vetrix AI.</p>
+  </div>
+
+  <div class="theme-switch">
+    <button id="darkTheme" title="Tema escuro">☾</button>
+    <button id="lightTheme" title="Tema claro">☀</button>
+  </div>
+</header>
+
+<div class="layout">
+
+<!-- APARÊNCIA -->
+<section class="card">
+  <div class="card-heading">
+    <span class="card-icon">🎨</span>
+    <div>
+      <h2>Aparência</h2>
+      <p>Escolha como o Vetrix aparece na sua tela.</p>
+    </div>
+  </div>
+
+  <label>Tema</label>
+  <div class="theme-options">
+    <button class="theme-option" id="darkOption">☾ Escuro</button>
+    <button class="theme-option" id="lightOption">☀ Claro</button>
+  </div>
+</section>
+
+<!-- PERFIL ACADÊMICO -->
+<section class="card">
+  <div class="card-heading">
+    <span class="card-icon">🎓</span>
+    <div>
+      <h2>Perfil Acadêmico</h2>
+      <p>Configure seu perfil para uma experiência ainda melhor.</p>
+    </div>
+  </div>
+
+  <div class="fields three">
+    <div class="field">
+      <label for="academicLevel">Nível de ensino</label>
+      <select id="academicLevel">
+        <option value="">Selecione</option>
+        <option value="Fundamental 1">Fundamental 1</option>
+        <option value="Fundamental 2">Fundamental 2</option>
+        <option value="Ensino Médio">Ensino Médio</option>
+        <option value="Faculdade">Faculdade</option>
+        <option value="Não sou estudante">Não sou estudante</option>
+      </select>
+    </div>
+
+    <div class="field" id="gradeField">
+      <label for="academicGrade">Série ou período</label>
+      <select id="academicGrade">
+        <option value="">Selecione</option>
+      </select>
+    </div>
+
+    <div class="field" id="courseField">
+      <label for="academicCourse">Curso</label>
+      <input id="academicCourse" placeholder="Ex.: Engenharia, Direito...">
+    </div>
+  </div>
+
+  <div class="spacer-top">
+    <label>Matérias de interesse</label>
+    <div class="subjects" id="subjectsList"></div>
+    <button class="add-subject" id="addSubject" type="button">＋ Adicionar</button>
+  </div>
+
+  <div class="profile-fields spacer-top">
+    <div class="field">
+      <label for="academicGoal">Objetivo principal</label>
+      <select id="academicGoal">
+        <option value="">Selecione</option>
+        <option>Estudar e aprender</option>
+        <option>Preparação para provas</option>
+        <option>Reforço escolar</option>
+        <option>Preparação para vestibular</option>
+        <option>Desenvolver projetos</option>
+        <option>Aprendizado geral</option>
+        <option>Outro</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="explanationStyle">Estilo de explicação</label>
+      <select id="explanationStyle">
+        <option>Simples e direto</option>
+        <option>Passo a passo</option>
+        <option>Detalhado</option>
+        <option>Com exemplos</option>
+        <option>Com exercícios</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<!-- ESTUDOS E PERFIL -->
+<section class="card">
+  <div class="card-heading">
+    <span class="card-icon">👤</span>
+    <div>
+      <h2>Estudos e perfil</h2>
+      <p>Informe suas preferências para adaptar o Vetrix.</p>
+    </div>
+  </div>
+
+  <div class="fields">
+    <div class="field">
+      <label for="mode">Modo padrão</label>
+      <select id="mode">
+        <option>Modo estudo</option>
+        <option>Modo base</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="levelLegacy">Nível de ensino</label>
+      <select id="levelLegacy">
+        <option value="">Selecione</option>
+        <option>Fundamental 1</option>
+        <option>Fundamental 2</option>
+        <option>Ensino Médio</option>
+        <option>Faculdade</option>
+        <option>Não sou estudante</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="specificCourse">Série ou curso (opcional)</label>
+      <input id="specificCourse" placeholder="Ex.: 9º ano">
+    </div>
+
+    <div class="field">
+      <label for="reason">Objetivo de uso (opcional)</label>
+      <input id="reason" placeholder="Ex.: Estudos e projetos">
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACIDADE -->
+<section class="card">
+  <div class="card-heading">
+    <span class="card-icon">🛡️</span>
+    <div>
+      <h2>Privacidade e proteção</h2>
+      <p>Ajuste as opções de proteção e armazenamento.</p>
+    </div>
+  </div>
+
+  <div class="switch-row">
+    Proteção de conteúdo sensível
+    <label class="toggle">
+      <input type="checkbox" id="sensitiveProtection">
+      <span></span>
+    </label>
+  </div>
+
+  <div class="switch-row">
+    Controle parental
+    <label class="toggle">
+      <input type="checkbox" id="parentalControl">
+      <span></span>
+    </label>
+  </div>
+
+  <div class="switch-row">
+    Salvar conversas neste navegador
+    <label class="toggle">
+      <input type="checkbox" id="storage">
+      <span></span>
+    </label>
+  </div>
+
+  <p class="note">Essas opções registram preferências neste navegador. Recursos de controle parental e proteção efetiva precisam de implementação própria.</p>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section class="card">
+  <div class="card-heading">
+    <span class="card-icon">🎚️</span>
+    <div>
+      <h2>Experiência</h2>
+      <p>Personalize a comunicação do Vetrix.</p>
+    </div>
+  </div>
+
+  <div class="experience-fields">
+    <div class="field">
+      <label for="voiceTone">Tom de voz</label>
+      <select id="voiceTone">
+        <option>Natural</option>
+        <option>Formal</option>
+        <option>Descontraído</option>
+        <option>Objetivo</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="language">Idioma</label>
+      <select id="language">
+        <option value="pt-BR">Português (Brasil)</option>
+        <option value="en-US">English (US)</option>
+        <option value="es-ES">Español</option>
+      </select>
+    </div>
+
+    <div class="switch-row">
+      Notificações
+      <label class="toggle">
+        <input type="checkbox" id="notifications">
+        <span></span>
+      </label>
+    </div>
+  </div>
+</section>
+
+<!-- DADOS -->
+<section class="card">
+  <div class="card-heading">
+    <span class="card-icon">🗄️</span>
+    <div>
+      <h2>Dados e armazenamento</h2>
+      <p>Gerencie os dados guardados neste navegador.</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="action-btn" id="exportData">⇩ Exportar dados</button>
+    <button class="action-btn danger" id="deleteHistory">▤ Excluir histórico</button>
+  </div>
+</section>
+
+<!-- CONTA -->
+<section class="card account-card">
+  <div class="card-heading">
+    <span class="card-icon">👤</span>
+    <div>
+      <h2>Conta</h2>
+      <p>Opções de acesso à sua conta.</p>
+    </div>
+  </div>
+
+  <button class="logout" id="logout">⇥ Sair</button>
+</section>
+
+</div>
+
+<div class="bottom-actions">
+  <span class="save-status" id="saveStatus"></span>
+  <button class="save-btn" id="saveSettings">✓ Salvar alterações</button>
+</div>
+
+</main>
+</div>
+
+<script>
+const SETTINGS_KEY = "vetrixSettings";
+const CHATS_KEY = "vetrixChats";
+
+const $ = id => document.getElementById(id);
+
+let subjects = [];
+
+const gradeOptions = {
+  "Fundamental 1": ["1º ano","2º ano","3º ano","4º ano","5º ano"],
+  "Fundamental 2": ["6º ano","7º ano","8º ano","9º ano"],
+  "Ensino Médio": ["1ª série","2ª série","3ª série"],
+  "Faculdade": [
+    "1º período","2º período","3º período","4º período",
+    "5º período","6º período","7º período","8º período",
+    "9º período","10º período","11º período","12º período"
+  ]
+};
+
+function readSettings() {
+  try {
+    return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function applyTheme(theme) {
+  document.body.classList.toggle("light", theme === "light");
+
+  $("darkOption").classList.toggle("selected", theme !== "light");
+  $("lightOption").classList.toggle("selected", theme === "light");
+  $("darkTheme").classList.toggle("selected", theme !== "light");
+  $("lightTheme").classList.toggle("selected", theme === "light");
+}
+
+function changeTheme(theme) {
+  applyTheme(theme);
+
+  const settings = readSettings();
+  settings.theme = theme;
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+}
+
+$("darkOption").onclick = () => changeTheme("dark");
+$("lightOption").onclick = () => changeTheme("light");
+$("darkTheme").onclick = () => changeTheme("dark");
+$("lightTheme").onclick = () => changeTheme("light");
+
+function updateGradeOptions(selected = "") {
+  const level = $("academicLevel").value;
+  const grade = $("academicGrade");
+
+  grade.innerHTML = '<option value="">Selecione</option>';
+
+  (gradeOptions[level] || []).forEach(item => {
+    const option = document.createElement("option");
+    option.value = item;
+    option.textContent = item;
+    grade.appendChild(option);
+  });
+
+  if (selected) grade.value = selected;
+
+  $("gradeField").classList.toggle(
+    "hidden",
+    !gradeOptions[level]
+  );
+
+  $("courseField").classList.toggle(
+    "hidden",
+    level !== "Faculdade"
+  );
+}
+
+$("academicLevel").addEventListener("change", () => {
+  updateGradeOptions();
+});
+
+function renderSubjects() {
+  const container = $("subjectsList");
+  container.innerHTML = "";
+
+  subjects.forEach((subject,index) => {
+    const item = document.createElement("span");
+    item.className = "subject";
+
+    const name = document.createElement("span");
+    name.textContent = subject;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.title = "Remover matéria";
+    remove.onclick = () => {
+      subjects.splice(index,1);
+      renderSubjects();
+    };
+
+    item.append(name,remove);
+    container.appendChild(item);
+  });
+}
+
+$("addSubject").onclick = () => {
+  const subject = prompt("Qual matéria deseja adicionar?");
+
+  if (!subject || !subject.trim()) return;
+
+  const cleaned = subject.trim();
+
+  if (subjects.some(s => s.toLowerCase() === cleaned.toLowerCase())) {
+    alert("Essa matéria já está na lista.");
+    return;
+  }
+
+  subjects.push(cleaned);
+  renderSubjects();
+};
+
+function loadSettings() {
+  const settings = readSettings();
+  const profile = settings.academicProfile || {};
+
+  applyTheme(settings.theme || "dark");
+
+  $("academicLevel").value =
+    profile.level || settings.course || "";
+
+  updateGradeOptions(profile.grade || "");
+
+  $("academicCourse").value = profile.course || "";
+  subjects = Array.isArray(profile.subjects) ? [...profile.subjects] : [];
+
+  $("academicGoal").value = profile.goal || "Estudar e aprender";
+  $("explanationStyle").value =
+    profile.explanationStyle || "Simples e direto";
+
+  $("mode").value = settings.mode || "Modo estudo";
+
+  $("levelLegacy").value =
+    settings.course || profile.level || "";
+
+  $("specificCourse").value =
+    settings.specificCourse || profile.grade || "";
+
+  $("reason").value = settings.reason || profile.goal || "";
+
+  $("sensitiveProtection").checked =
+    settings.sensitiveProtection !== false;
+
+  $("parentalControl").checked =
+    settings.parentalControl === true;
+
+  $("storage").checked = settings.storage !== false;
+
+  $("voiceTone").value = settings.voiceTone || "Natural";
+  $("language").value = settings.language || "pt-BR";
+  $("notifications").checked = settings.notifications !== false;
+
+  renderSubjects();
+}
+
+function saveSettings() {
+  const settings = readSettings();
+
+  const level = $("academicLevel").value;
+  const grade = $("academicGrade").value;
+  const course = $("academicCourse").value.trim();
+  const goal = $("academicGoal").value;
+  const explanationStyle = $("explanationStyle").value;
+
+  settings.theme = document.body.classList.contains("light")
+    ? "light"
+    : "dark";
+
+  settings.mode = $("mode").value;
+
+  // Mantém compatibilidade com as páginas antigas da Vetrix.
+  settings.course = level;
+  settings.specificCourse = grade || course;
+  settings.reason = goal;
+
+  settings.academicProfile = {
+    level,
+    grade,
+    course,
+    subjects,
+    goal,
+    explanationStyle
+  };
+
+  settings.sensitiveProtection = $("sensitiveProtection").checked;
+  settings.parentalControl = $("parentalControl").checked;
+  settings.storage = $("storage").checked;
+  settings.voiceTone = $("voiceTone").value;
+  settings.language = $("language").value;
+  settings.notifications = $("notifications").checked;
+
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+
+  $("saveStatus").textContent = "✓ Alterações salvas!";
+  setTimeout(() => {
+    $("saveStatus").textContent = "";
+  },3000);
+
+  window.dispatchEvent(new Event("vetrixSettingsUpdated"));
+}
+
+$("saveSettings").onclick = saveSettings;
+
+$("exportData").onclick = () => {
+  const data = {
+    settings: readSettings(),
+    chats: JSON.parse(localStorage.getItem(CHATS_KEY) || "[]"),
+    exportedAt: new Date().toISOString()
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(data,null,2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "vetrix-backup.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+};
+
+$("deleteHistory").onclick = () => {
+  if (!confirm("Tem certeza de que deseja excluir o histórico de conversas deste navegador?")) {
+    return;
+  }
+
+  localStorage.removeItem(CHATS_KEY);
+  alert("Histórico local excluído.");
+};
+
+$("logout").onclick = () => {
+  if (confirm("Deseja sair da Vetrix?")) {
+    window.location.href = "index.html";
+  }
+};
+
+window.addEventListener("storage", event => {
+  if (event.key === SETTINGS_KEY) {
+    loadSettings();
+  }
+});
+
+loadSettings();
+</script>
+</body>
+</html>
